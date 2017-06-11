@@ -11,3 +11,4 @@ chapter5：初始化与清理
 chapter6: 访问权限控制
 
 - [访问权限控制](https://github.com/jiwenxing/thinking-in-java/wiki/%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6)
+
