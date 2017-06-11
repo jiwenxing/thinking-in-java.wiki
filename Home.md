@@ -12,3 +12,6 @@ chapter6: 访问权限控制
 
 - [访问权限控制](https://github.com/jiwenxing/thinking-in-java/wiki/%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6)
 
+chapter10: 内部类
+
+- [java内部类](https://github.com/jiwenxing/thinking-in-java/wiki/java%E5%86%85%E9%83%A8%E7%B1%BB)
