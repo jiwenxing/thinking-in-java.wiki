@@ -12,6 +12,11 @@ chapter6: 访问权限控制
 
 - [访问权限控制](https://github.com/jiwenxing/thinking-in-java/wiki/%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6)
 
+
+chapter8: 多态
+
+- [多态](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%A4%9A%E6%80%81)
+
 chapter9: 接口
 
 - [抽象类](https://github.com/jiwenxing/thinking-in-java/wiki/%E6%8A%BD%E8%B1%A1%E7%B1%BB)
