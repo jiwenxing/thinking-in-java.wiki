@@ -12,6 +12,9 @@ chapter6: 访问权限控制
 
 - [访问权限控制](https://github.com/jiwenxing/thinking-in-java/wiki/%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6)
 
+chapter7: 复用类
+
+- [final 关键字](https://github.com/jiwenxing/thinking-in-java/wiki/final%E5%85%B3%E9%94%AE%E5%AD%97)
 
 chapter8: 多态
 
