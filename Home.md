@@ -15,6 +15,7 @@ chapter6: 访问权限控制
 chapter7: 复用类
 
 - [final 关键字](https://github.com/jiwenxing/thinking-in-java/wiki/final%E5%85%B3%E9%94%AE%E5%AD%97)
+- [继承与初始化过程](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%88%9D%E5%A7%8B%E5%8C%96%E5%92%8C%E7%B1%BB%E7%9A%84%E5%8A%A0%E8%BD%BD)
 
 chapter8: 多态
 
