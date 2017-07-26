@@ -33,3 +33,7 @@ chapter10: 内部类
 chapter11: 持有对象
 
 - [容器(持有对象)的基本概念及操作](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%AE%B9%E5%99%A8(%E6%8C%81%E6%9C%89%E5%AF%B9%E8%B1%A1)%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E6%93%8D%E4%BD%9C)
+
+chapter12: 异常处理
+
+- [java异常处理]()
