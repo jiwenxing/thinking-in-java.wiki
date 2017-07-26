@@ -1,17 +1,27 @@
-**plan**
+**Content**
 
-2017.06.05 ~ 2017.06.11    
+- chapter5
+  - [垃圾回收器](https://github.com/jiwenxing/thinking-in-java/wiki/java%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E5%99%A8)
 
-chapter7-12（delay两章）
+- chapter6
+  - [访问权限控制](https://github.com/jiwenxing/thinking-in-java/wiki/%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6)
 
-2017.06.12 ~ 2017.06.18
+- chapter7
+  - [final 关键字](https://github.com/jiwenxing/thinking-in-java/wiki/final%E5%85%B3%E9%94%AE%E5%AD%97)
+  - [继承与初始化过程](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%88%9D%E5%A7%8B%E5%8C%96%E5%92%8C%E7%B1%BB%E7%9A%84%E5%8A%A0%E8%BD%BD)
 
-chapter13-15
+- chapter8
+  - [多态](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%A4%9A%E6%80%81)
 
-2017.06.19 ~ 2017.06.25
+- chapter9
+  - [抽象类](https://github.com/jiwenxing/thinking-in-java/wiki/%E6%8A%BD%E8%B1%A1%E7%B1%BB)
+  - [接口](https://github.com/jiwenxing/thinking-in-java/wiki/%E6%8E%A5%E5%8F%A3)
 
-chapter16-18
+- chapter10
+  - [内部类](https://github.com/jiwenxing/thinking-in-java/wiki/java%E5%86%85%E9%83%A8%E7%B1%BB)
 
-2017.06.26 ~ 2017.07.01
+- chapter11
+  - [容器(持有对象)的基本概念及操作](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%AE%B9%E5%99%A8(%E6%8C%81%E6%9C%89%E5%AF%B9%E8%B1%A1)%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E6%93%8D%E4%BD%9C)
 
-chapter19-21
+- chapter12
+  - [java异常处理]()
