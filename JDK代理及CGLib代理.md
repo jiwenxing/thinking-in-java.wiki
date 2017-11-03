@@ -1,0 +1,94 @@
+## Java代理概述
+
+代理是基本的设计模式之一，它是你为了提供额外的或不同的操作而插入的用以代替实际的“对象”的对象，该代理对象通常继承自实际对象或将实际对象作为自己的成员变量，因此能够在提供额外操作的同时与“实际对象”通信调用其原有的功能。
+
+> 代理模式定义：给某一个对象提供一个代理，并由代理对象控制对原对象的引用。
+
+代理模式包含如下角色：
+
+![](http://ochyazsr6.bkt.clouddn.com/87728b697edf17a7988228877bb8fd28.jpg)
+
+
+* ISubject: 抽象主题角色，是一个接口。该接口是对象和它的代理共用的接口。
+* RealSubject: 真实主题角色，是实现抽象主题接口的类。
+* Proxy: 代理角色，内部含有对真实对象RealSubject的引用，从而可以操作真实对象。代理对象提供与真实对象相同的接口，以便在任何时刻都能代替真实对象。同时，代理对象可以在执行真实对象操作时，附加其他的操作，相当于对真实对象进行封装。
+
+代理以代理类创建方式的不同可以划分为静态代理和动态代理两种。
+
+## 静态代理
+
+所谓静态代理是指：由程序员创建或特定工具自动生成源代码，再对其编译。在程序运行前，代理类的.class文件就已经存在了。 
+
+
+
+ 
+## 动态代理
+
+动态代理：代理类是在程序运行时运用反射机制动态创建而成。
+
+JDK实现动态代理需要实现类通过接口定义业务方法，对于没有接口的类，如何实现动态代理呢，这就需要CGLib了。CGLib采用了非常底层的字节码技术，其原理是通过字节码技术为一个类创建子类(继承的方式)，并在子类中采用方法拦截的技术拦截所有父类方法的调用，顺势织入横切逻辑。JDK动态代理与CGLib动态代理均是实现Spring AOP的基础。
+
+
+## 使用场景
+
+### 延迟加载
+
+延迟加载的核心思想是：如果当前并没有使用这个组件，则不需要真正地初始化它，使用一个代理对象替代它的原有的位置，只要在真正需要的时候才对它进行加载。使用代理模式的延迟加载是非常有意义的，首先，它可以在时间轴上分散系统压力，尤其在系统启动时，不必完成所有的初始化工作，从而加速启动时间；其次，对很多真实主题而言，在软件启动直到被关闭的整个过程中，可能根本不会被调用，初始化这些数据无疑是一种资源浪费。例如使用代理类封装数据库查询类后，系统的启动过程这个例子。若系统不使用代理模式，则在启动时就要初始化DBQuery对象，而使用代理模式后，启动时只需要初始化一个轻量级的对象DBQueryProxy。
+
+延迟加载代码示例：
+    
+```java
+public interface IDBQuery {
+	String request();
+}
+
+public class DBQuery implements IDBQuery {
+	public DBQuery() {
+		try {
+			Thread.sleep(1000);// 假设数据库连接等耗时操作
+		} catch (InterruptedException ex) {
+			ex.printStackTrace();
+		}
+	}
+
+	@Override
+	public String request() {
+		// TODO Auto-generated method stub
+		return "request string";
+	}
+
+}
+
+public class DBQueryProxy implements IDBQuery {
+	private DBQuery real = null;
+
+	@Override
+	public String request() {
+		// TODO Auto-generated method stub
+		// 在真正需要的时候才能创建真实对象，创建过程可能很慢
+		if (real == null) {
+			real = new DBQuery();
+		} // 在多线程环境下，这里返回一个虚假类，类似于 Future 模式
+		return real.request();
+	}
+
+}
+
+public class Main {
+	public static void main(String[] args) {
+		IDBQuery q = new DBQueryProxy(); // 使用代里
+		q.request(); // 在真正使用时才创建真实对象
+	}
+}
+```
+
+
+
+
+
+
+
+## References
+
+- [代理模式原理及实例讲解（主要讲解了延迟加载）](https://www.ibm.com/developerworks/cn/java/j-lo-proxy-pattern/index.html)
+- [Java设计模式——代理模式实现及原理](http://blog.csdn.net/goskalrie/article/details/52458773)
