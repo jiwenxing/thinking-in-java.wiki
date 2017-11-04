@@ -36,5 +36,16 @@ chapter11: 持有对象
 
 chapter12: 异常处理
 
-- [java异常处理]()
-- [Java泛型的理解和使用]()
+- [java异常处理](https://github.com/jiwenxing/thinking-in-java/wiki/Java%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86)
+
+chapter13: 字符串
+
+- []()
+
+chapter14: 类型信息
+
+- [JDK代理及CGLib代理]()
+
+chapter15: Java泛型
+
+- [Java泛型的理解和使用](https://github.com/jiwenxing/thinking-in-java/wiki/Java-%E6%B3%9B%E5%9E%8B)

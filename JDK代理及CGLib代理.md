@@ -19,21 +19,130 @@
 
 所谓静态代理是指：由程序员创建或特定工具自动生成源代码，再对其编译。在程序运行前，代理类的.class文件就已经存在了。 
 
+```java
+interface Subject {
+    void request();
+}
 
+class RealSubject implements Subject {
+    public void request(){
+        System.out.println("RealSubject");
+    }
+}
 
+class Proxy implements Subject {
+    private Subject subject;
+
+    public Proxy(Subject subject){
+        this.subject = subject;
+    }
+    public void request(){
+        System.out.println("begin");
+        subject.request();
+        System.out.println("end");
+    }
+}
+
+public class ProxyTest {
+    public static void main(String args[]) {
+        RealSubject subject = new RealSubject();
+        Proxy p = new Proxy(subject);
+        p.request();
+    }
+}
+```
+
+从上例可以看到静态代理实现中，一个委托类对应一个代理类，代理类在编译期间就已经确定。另外，如果没有使用接口，代理类也可以通过继承委托类实现静态代理，和上面类似就不再举例。
  
 ## 动态代理
 
-动态代理：代理类是在程序运行时运用反射机制动态创建而成。
+动态代理：代理类是在程序运行时运用反射机制动态创建而成。主要有 JDK 动态代理和 CGLib 动态代理。
 
-JDK实现动态代理需要实现类通过接口定义业务方法，对于没有接口的类，如何实现动态代理呢，这就需要CGLib了。CGLib采用了非常底层的字节码技术，其原理是通过字节码技术为一个类创建子类(继承的方式)，并在子类中采用方法拦截的技术拦截所有父类方法的调用，顺势织入横切逻辑。JDK动态代理与CGLib动态代理均是实现Spring AOP的基础。
+JDK 实现动态代理需要实现类通过接口定义业务方法，对于没有接口的类，如何实现动态代理呢，这就需要 CGLib了。CGLib 采用了非常底层的字节码技术，其原理是通过字节码技术为一个类创建子类(继承的方式)，并在子类中采用方法拦截的技术拦截所有父类方法的调用，顺势织入横切逻辑。JDK 动态代理与 CGLib 动态代理均是实现 Spring AOP 的基础。
+
+### JDK 动态代理
+
+JDK 动态代理类的字节码在程序运行时由 Java 反射机制动态生成，无需手工编写它的源代码。动态代理类不仅简化了编程工作，而且提高了软件系统的可扩展性，因为 Java 反射机制可以生成任意类型的动态代理类。`java.lang.reflect` 包中的`Proxy`类和`InvocationHandler`接口提供了生成动态代理类的能力。
+ 
+一、定义业务接口及实现
+
+```java
+public interface MyInterface {
+	void doSth();	
+	void doSthElse(String args);	
+}
+
+public class RealObject implements MyInterface {
+	@Override
+	public void doSth() {
+		System.out.println("do something");
+	}
+
+	@Override
+	public void doSthElse(String args) {
+		System.out.println("do sth else "+ args);
+	}
+}
+```
+
+二、实现InvocationHandler接口，并调用Proxy的静态方法创建一个代理类
+
+```java
+public class MyInvocatioHandler implements InvocationHandler {
+
+	private Object target; //添加被代理类引用
+
+	public MyInvocatioHandler(Object target) {
+		this.target = target;
+	}
+	
+	@Override
+	public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+	   System.out.println("-----before-----");
+       Object result = method.invoke(target, args);
+       System.out.println("-----end-----");
+        
+       return result;
+	}
+	
+	public Object getProxy() {
+		ClassLoader loader = Thread.currentThread().getContextClassLoader();
+		//类可以实现多个接口，因此这里的接口是个数组
+		Class<?>[] interfaces = target.getClass().getInterfaces();
+		//this即MyInvocatioHandler实例，其包含被代理类的引用，以及重写的方法，newProxyInstance方法将利用这些参数创建一个代理类的实例
+		return Proxy.newProxyInstance(loader, interfaces, this);
+	}
+
+}
+```
+
+### 通过代理调用方法
+
+```java
+public class JDKProxyTest {
+
+	public static void main(String[] args) {
+	    // 1. 创建被代理实例
+		RealObject realObject = new RealObject();
+		// 2. 创建自己实现的InvocatioHandler实例
+		MyInvocatioHandler handler = new MyInvocatioHandler(realObject);
+		// 3. 创建代理实例
+		MyInterface myInterface = (MyInterface) handler.getProxy();
+		// 4. 通过代理调用方法
+		myInterface.doSth();
+	}
+	
+}
+```
+
+### CGLib 动态代理
 
 
 ## 使用场景
 
 ### 延迟加载
 
-延迟加载的核心思想是：如果当前并没有使用这个组件，则不需要真正地初始化它，使用一个代理对象替代它的原有的位置，只要在真正需要的时候才对它进行加载。使用代理模式的延迟加载是非常有意义的，首先，它可以在时间轴上分散系统压力，尤其在系统启动时，不必完成所有的初始化工作，从而加速启动时间；其次，对很多真实主题而言，在软件启动直到被关闭的整个过程中，可能根本不会被调用，初始化这些数据无疑是一种资源浪费。例如使用代理类封装数据库查询类后，系统的启动过程这个例子。若系统不使用代理模式，则在启动时就要初始化DBQuery对象，而使用代理模式后，启动时只需要初始化一个轻量级的对象DBQueryProxy。
+延迟加载的核心思想是：如果当前并没有使用这个组件，则不需要真正地初始化它，使用一个代理对象替代它的原有的位置，只要在真正需要的时候才对它进行加载。使用代理模式的延迟加载是非常有意义的，首先，它可以在时间轴上分散系统压力，尤其在系统启动时，不必完成所有的初始化工作，从而加速启动时间；其次，对很多真实主题而言，在软件启动直到被关闭的整个过程中，可能根本不会被调用，初始化这些数据无疑是一种资源浪费。例如使用代理类封装数据库查询类后，系统的启动过程这个例子。若系统不使用代理模式，则在启动时就要初始化 DBQuery 对象，而使用代理模式后，启动时只需要初始化一个轻量级的对象 DBQueryProxy。
 
 延迟加载代码示例：
     
