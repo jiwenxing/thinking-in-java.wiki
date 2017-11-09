@@ -137,8 +137,94 @@ public class JDKProxyTest {
 
 ### CGLib 动态代理
 
+JDK 中提供的生成动态代理类的机制有个鲜明的特点是：某个类必须有实现的接口，如果某个类没有实现接口，那么这个类就不能通过 JDK 产生动态代理了！不过幸好我们有 CGLib。CGLIB（Code Generation Library）是一个强大的、高性能、高质量的Code生成类库，它可以在运行期扩展Java类与实现Java接口。
+
+CGLib 创建某个类 `A` 的动态代理类的模式是：
+
+1.   查找 A 上的所有非 final 的 public 类型的方法定义；
+2.   将这些方法的定义转换成字节码；
+3.   将组成的字节码转换成相应的代理的 class 对象；
+4.   实现 MethodInterceptor 接口，用来处理 对代理类上所有方法的请求（这个接口和JDK动态代理InvocationHandler的功能和角色是一样的）
+
+下面看一个具体实现：
+
+一、首先定义一个委托类，注意就是一个普通的类
+
+```java
+public final class Train {
+	public void move(){  
+        System.out.println("train running…");  
+    }  	
+}
+```
+
+二、实现``方法
+
+```java
+public class CGLibProxy implements MethodInterceptor {
+
+	private Object proxied;
+	
+	public CGLibProxy(Object proxied) {
+		this.proxied = proxied;
+	}
+	
+	public Object getProxy(){
+		//cglib 中增强器，用来创建动态代理
+		Enhancer enhancer = new Enhancer();
+		//设置要创建动态代理的类
+		enhancer.setSuperclass(proxied.getClass());
+		//设置回调，这里相当于是对于代理类上所有方法的调用，都会调用CallBack，而Callback则需要实现intercept()方法进行拦截  
+		enhancer.setCallback(this);
+		//创建代理类
+		return enhancer.create();
+	}
+	
+	@Override
+	public Object intercept(Object obj, Method method, Object[] args, MethodProxy proxy) throws Throwable {
+		System.out.println("cglib proxy start...");
+		proxy.invokeSuper(obj, args);
+		System.out.println("cglib proxy end...");
+		return null;
+	}
+
+}
+```
+
+三、测试代理类
+
+```java
+public static void main(String[] args) {
+	CGLibProxy proxy = new CGLibProxy(new Train());
+	Train t = (Train)proxy.getProxy();
+	t.move();
+}
+```
+
+
+另外注意由于 CGLib 动态代理采用的是继承委托类的方式，因此不能代理 final 修饰的类。如果将上例中的类`Train`添加 final 修饰符，再次运行则会看到如下错误信息：
+> Exception in thread "main" java.lang.IllegalArgumentException: Cannot subclass final class chapter14.Train
+	at net.sf.cglib.proxy.Enhancer.generateClass(Enhancer.java:565)
+	at net.sf.cglib.core.DefaultGeneratorStrategy.generate(DefaultGeneratorStrategy.java:25)
+	at net.sf.cglib.core.AbstractClassGenerator.generate(AbstractClassGenerator.java:329)
+
+### 两种动态代理区别总结
+
+Java 动态代理是利用反射机制生成一个实现代理接口的匿名类，在调用具体方法前调用 InvokeHandler 来处理。而 CGLIB 动态代理是利用 ASM 开源包，对代理对象类的 class 文件加载进来，通过修改其字节码生成子类来处理。
+
+*tips: [ASM](http://asm.ow2.org/)*
+> ASM is an all purpose Java bytecode manipulation and analysis framework. It can be used to modify existing classes or dynamically generate classes, directly in binary form. Provided common transformations and analysis algorithms allow to easily assemble custom complex transformations and code analysis tools.
 
 ## 使用场景
+
+### 实现 AOP 功能
+
+Spring 的 AOP 功能就是利用动态代理的原理实现的。其会根据被代理对象是否实现了接口选择不同的生成代理对象的方式，如果被代理对象实现了需要被代理的接口，则使用 JDK 的动态代理，否则便使用 CGLIB 代理。
+
+1. 如果目标对象实现了接口，默认情况下会采用 JDK 的动态代理实现 AOP，对应的包装类为 `JdkDynamicAopProxy`。
+2. 如果目标对象实现了接口，可以强制使用 CGLIB 实现 AOP 
+3. 如果目标对象没有实现了接口，必须采用 CGLIB 库，spring 会自动在 JDK 动态代理和 CGLIB 之间转换
+
 
 ### 延迟加载
 
@@ -190,11 +276,6 @@ public class Main {
 	}
 }
 ```
-
-
-
-
-
 
 
 ## References
