@@ -1,27 +1,39 @@
 **Content**
 
-- chapter5
-  - [垃圾回收器](https://github.com/jiwenxing/thinking-in-java/wiki/java%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E5%99%A8)
+- 初始化与清理
+    - [垃圾回收器](https://github.com/jiwenxing/thinking-in-java/wiki/java%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E5%99%A8)
 
-- chapter6
+- 访问权限控制
   - [访问权限控制](https://github.com/jiwenxing/thinking-in-java/wiki/%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6)
 
-- chapter7
+- 复用类
   - [final 关键字](https://github.com/jiwenxing/thinking-in-java/wiki/final%E5%85%B3%E9%94%AE%E5%AD%97)
   - [继承与初始化过程](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%88%9D%E5%A7%8B%E5%8C%96%E5%92%8C%E7%B1%BB%E7%9A%84%E5%8A%A0%E8%BD%BD)
 
-- chapter8
+- 多态
   - [多态](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%A4%9A%E6%80%81)
 
-- chapter9
+- 接口
   - [抽象类](https://github.com/jiwenxing/thinking-in-java/wiki/%E6%8A%BD%E8%B1%A1%E7%B1%BB)
   - [接口](https://github.com/jiwenxing/thinking-in-java/wiki/%E6%8E%A5%E5%8F%A3)
 
-- chapter10
+- 内部类
   - [内部类](https://github.com/jiwenxing/thinking-in-java/wiki/java%E5%86%85%E9%83%A8%E7%B1%BB)
 
-- chapter11
+- 持有对象
   - [容器(持有对象)的基本概念及操作](https://github.com/jiwenxing/thinking-in-java/wiki/%E5%AE%B9%E5%99%A8(%E6%8C%81%E6%9C%89%E5%AF%B9%E8%B1%A1)%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E6%93%8D%E4%BD%9C)
 
-- chapter12
+- 异常处理
   - [java异常处理](https://github.com/jiwenxing/thinking-in-java/wiki/Java%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86)
+
+- 字符串
+  - [字符串基础]()
+
+- 类型信息
+  - [JDK代理及CGLib代理](https://github.com/jiwenxing/thinking-in-java/wiki/JDK%E4%BB%A3%E7%90%86%E5%8F%8ACGLib%E4%BB%A3%E7%90%86)
+
+- Java泛型
+  - [Java泛型的理解和使用](https://github.com/jiwenxing/thinking-in-java/wiki/Java-%E6%B3%9B%E5%9E%8B)
+
+  
+  
