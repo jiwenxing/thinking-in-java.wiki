@@ -24,12 +24,12 @@
 
 - [字符串基础]()
 
-- [JDK代理及CGLib代理](https://github.com/jiwenxing/thinking-in-java/wiki/JDK%E4%BB%A3%E7%90%86%E5%8F%8ACGLib%E4%BB%A3%E7%90%86)
+- [JDK 代理及 CGLib 代理](https://github.com/jiwenxing/thinking-in-java/wiki/JDK%E4%BB%A3%E7%90%86%E5%8F%8ACGLib%E4%BB%A3%E7%90%86)
 
-- [Java泛型的理解和使用](https://github.com/jiwenxing/thinking-in-java/wiki/Java-%E6%B3%9B%E5%9E%8B)
+- [Java 泛型的理解和使用](https://github.com/jiwenxing/thinking-in-java/wiki/Java-%E6%B3%9B%E5%9E%8B)
 
-- [Comparator与排序](https://github.com/jiwenxing/thinking-in-java/wiki/Comparator-%E4%B8%8E%E6%8E%92%E5%BA%8F)
+- [Comparator 与排序](https://github.com/jiwenxing/thinking-in-java/wiki/Comparator-%E4%B8%8E%E6%8E%92%E5%BA%8F)
 
-- [JDK8新特性]()
-    - [Lambda表达式](https://github.com/jiwenxing/thinking-in-java/wiki/Lambda%E8%A1%A8%E8%BE%BE%E5%BC%8F)
+- [JDK8 新特性]()
+    - [Lambda 表达式](https://github.com/jiwenxing/thinking-in-java/wiki/Lambda%E8%A1%A8%E8%BE%BE%E5%BC%8F)
     - [Java8 中的 Streams API]()
