@@ -147,7 +147,7 @@ public static int compareBySalaryThenAge(Person h1, Person h2) {
 	return h1.getSalary().compareTo(h2.getSalary());
 }
 //2. 是用静态引用进行比较
-persons.sort(Person::compareBySalaryThenAge); //先用薪水比较再用年龄比较
+persons.sort(Person::compareBySalaryThenAge); //这里就是典型的行为参数化，将函数当做参数传入，这也是lambda表达式的本质
 System.out.println("static reference sort: " + persons);
 
 
@@ -159,7 +159,7 @@ persons.sort(comparator.reversed());
 /*上面可以简写为如下形式*/
 persons.sort((Person h1, Person h2) -> h1.getAge().compareTo(h2.getAge()));
 
-/*统计年龄大于25的人数，一句搞定*/
+/*统计年龄大于25的人数，使用 stream 一句搞定*/
 long cnt = persons.stream().filter(person -> person.getAge()>25).count();
 System.out.println(cnt);
 
