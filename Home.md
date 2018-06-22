@@ -28,8 +28,9 @@
 
 - [Java 泛型的理解和使用](https://github.com/jiwenxing/thinking-in-java/wiki/Java-%E6%B3%9B%E5%9E%8B)
 
-- [Comparator 与排序](https://github.com/jiwenxing/thinking-in-java/wiki/Comparator-%E4%B8%8E%E6%8E%92%E5%BA%8F)
-
 - [JDK8 新特性]()
     - [Lambda 表达式](https://github.com/jiwenxing/thinking-in-java/wiki/Lambda%E8%A1%A8%E8%BE%BE%E5%BC%8F)
-    - [Java8 中的 Streams API]()
+    - [Java8 中的 Streams API](https://github.com/jiwenxing/thinking-in-java/wiki/Java8-%E4%B8%AD%E7%9A%84-Streams-API)
+    - [Java8 Optional 类的使用]()
+
+- [Comparator 与排序](https://github.com/jiwenxing/thinking-in-java/wiki/Comparator-%E4%B8%8E%E6%8E%92%E5%BA%8F)

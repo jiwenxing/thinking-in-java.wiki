@@ -24,6 +24,6 @@
 
 - [Java泛型的理解和使用](https://github.com/jiwenxing/thinking-in-java/wiki/Java-%E6%B3%9B%E5%9E%8B)
 
-- [排序与Comparator](https://github.com/jiwenxing/thinking-in-java/wiki/Comparator-%E4%B8%8E%E6%8E%92%E5%BA%8F)
+- [Comparator与排序](https://github.com/jiwenxing/thinking-in-java/wiki/Comparator-%E4%B8%8E%E6%8E%92%E5%BA%8F)
   
   
