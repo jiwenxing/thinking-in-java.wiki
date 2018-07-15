@@ -77,6 +77,15 @@ static class Node<K,V> implements Map.Entry<K,V> {
 
 
 
+基本参数总结：
+
+1. initialCapacity：初始容量。指的是 HashMap 集合初始化的时候自身的容量。可以在构造方法中指定；如果不指定的话，总容量默认值是 16 。需要注意的是初始容量必须是 2 的幂次方。
+2. size：当前 HashMap 中已经存储着的键值对数量，即 `HashMap.size()` 。
+3. loadFactor：加载因子。所谓的加载因子就是 HashMap (当前的容量/总容量) 到达一定值的时候，HashMap 会实施扩容。加载因子也可以通过构造方法中指定，默认的值是 0.75 。举个例子，假设有一个 HashMap 的初始容量为 16 ，那么扩容的阀值就是 0.75 * 16 = 12 。也就是说，在你打算存入第 13 个值的时候，HashMap 会先执行扩容。
+4. threshold：扩容阀值。即 扩容阀值 = HashMap 总容量 * 加载因子。当前 HashMap 的容量大于或等于扩容阀值的时候就会去执行扩容。扩容的容量为当前 HashMap 总容量的两倍。比如，当前 HashMap 的总容量为 16 ，那么扩容之后为 32 。
+5. table：Entry 数组。我们都知道 HashMap 内部存储 key/value 是通过 Entry 这个介质来实现的。而 table 就是 Entry 数组。
+6. 在 Java 1.7 中，HashMap 的实现方法是数组 + 链表的形式。上面的 table 就是数组，而数组中的每个元素，都是链表的第一个结点。
+
 ## HashMap 的核心方法解读
 
 当我们往 HashMap 中 put 元素的时候，先根据 key 的 hashCode 重新计算 hash 值，根据 hash 值得到这个元素在数组中的位置（即下标），如果数组该位置上已经存放有其他元素了，那么在这个位置上的元素将以链表的形式存放（如果这个位置上已经是树结构存储了，则添加到树结构中），新加入的放在链头，最先加入的放在链尾。如果数组该位置上没有元素，就直接将该元素放到此数组中的该位置上。同理从 HashMap 中 get 元素时，首先计算 key 的 hashCode，找到数组中对应位置的某一元素，然后通过 key 的 equals 方法在对应位置的链表中找到需要的元素。
@@ -217,3 +226,41 @@ transient int modCount;
 ```
 
 fail-fast 机制，是一种错误检测机制。它只能被用来检测错误，因为 JDK 并不保证 fail-fast 机制一定会发生。若在多线程环境下使用 fail-fast 机制的集合，建议使用 java.util.concurrent 包下的类取代 java.util 包下的类。
+
+### 一些常见问题
+
+- 能否让HashMap实现线程安全，如何做？
+
+> ```java
+> Collections.synchronizeMap(hashMap);
+> ```
+
+- HashMap 线程不安全具体会体现在那些场景？
+
+> 1. 多个线程同时使用 put 方法添加元素，且正好两个 put 的 key 发生了碰撞(hash值一样)，那么根据 HashMap的实现，这两个 key 会添加到数组的同一个位置，这样最终就会发生其中一个线程的 put 的数据被覆盖。
+> 2. 多个线程同时检测到元素个数超过 threshold 进行 resize，都在重新计算元素位置以及复制数据，但是最终只有一个线程扩容后的数组会赋给 table，也就是说其他线程 put 的数据会丢失。
+
+- 为什么 String, Interger 这样的 wrapper 类适合作为键？
+
+> 原因类似，因为 String 是最常用的，以 String 为例来解释。String 是不可变的，也是final的，内部重写了equals() 和 hashCode() 方法。
+>
+> 1. 不可变性是必要的，如果键值在放入时和获取时返回不同的 hashcode 的话，那么就不能从 HashMap 中找到你想要的对象。不可变性还有其他的优点如线程安全。如果你可以仅仅通过将某个 field 声明成 final 就能保证 hashCode 是不变的，那么请这么做吧。
+> 2. 因为获取对象的时候要用到 equals() 和 hashCode() 方法，那么键对象正确的重写这两个方法是非常重要的。如果两个不相等的对象返回不同的 hashcode 的话，那么碰撞的几率就会小些，这样就能提高 HashMap 的性能。
+
+- 可以使用自定义的对象作为键吗？
+
+> 可以使用任何对象作为键，只要它遵守了 equals() 和 hashCode() 方法的定义规则，并且当 key 对象插入到 Map 中之后将不会再改变了。
+
+- 可以使用 CocurrentHashMap 来代替 Hashtable 吗？
+
+> **绝大部分情况**是可以的而且也应该这么做，ConcurrentHashMap 同步性能更好，因为它仅仅根据同步级别对map 的一部分进行上锁。但 ConcurrentHashMap 并不能提供强一致性，它的 get，clear，iterator 都是弱一致性的，例如 put 操作将一个元素加入到底层数据结构后，get 可能在非常短的时间内还获取不到这个元素。相较而言 HashTable 提供更强的线程安全性。因此在一致性要求非常高的场景下依然有必要使用 HashTable。
+>
+> ConcurrentHashMap 的弱一致性主要是为了提升效率，是一致性与效率之间的一种权衡。要成为强一致性，就得到处使用锁，甚至是全局锁，这就与使用 Hashtable 和同步的 HashMap 一样了。
+>
+> 关于这个问题的深入探讨这可以参考[这里](https://my.oschina.net/hosee/blog/675423)
+
+
+
+### 参考
+
+- [ConcurrentHashMap能完全替代HashTable吗？](https://my.oschina.net/hosee/blog/675423)
