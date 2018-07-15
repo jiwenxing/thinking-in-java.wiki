@@ -1,6 +1,6 @@
 ## Welcome to the thinking-in-java wiki!
 
-重读《thinking in java》时对一些基础知识的整理和提炼，用做笔记，加深理解思考。
+重读《thinking in java》时对一些基础知识的整理和提炼，用做笔记，加深理解思考。非超链接的部分为 to do，斜体部分为 to supplement。
 
 ## Category
 
