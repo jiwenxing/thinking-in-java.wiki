@@ -33,4 +33,4 @@
 - JMM - Java 内存模型
   - 内存模型基本概念
   - volatile 内存语义及实现
-  - *[Java 多线程与并发](https://github.com/jiwenxing/thinking-in-java/wiki/Java-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E4%B8%8E%E5%B9%B6%E5%8F%91)*
+- *[Java 多线程与并发](https://github.com/jiwenxing/thinking-in-java/wiki/Java-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E4%B8%8E%E5%B9%B6%E5%8F%91)*
